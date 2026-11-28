@@ -1,4 +1,4 @@
-import { checklist, summarize } from './writing.js';
+import { calculate, checklist, summarize } from './writing.js';
 
 const el = (id) => document.getElementById(id);
 const prefix = 'amaan.enquire.thread.';
@@ -94,7 +94,8 @@ function controls() {
   el('model-info').hidden = !chat || ready;
   el('enable-ai').disabled = loading;
   el('stop').hidden = !(loading || request);
-  el('send').disabled = !el('prompt').value.trim() || (chat && (!ready || !!request));
+  const prompt = el('prompt').value.trim();
+  el('send').disabled = !prompt || (chat && (!!request || (!ready && calculate(prompt) === null)));
   el('export').disabled = !active.messages.length;
   el('delete-chat').disabled = !active.messages.length;
   el('prompt').maxLength = chat ? 3000 : 16000;
@@ -205,13 +206,17 @@ el('composer').onsubmit = (e) => {
     notice('Shorten the text for this mode.');
     return;
   }
-  if (mode === 'chat' && (!ready || request)) {
+  const calculation = mode === 'chat' ? calculate(value) : null;
+  if (mode === 'chat' && (request || (!ready && calculation === null))) {
     notice('Enable local AI and wait until it is ready.');
     return;
   }
   append(active, 'user', value);
   input.value = '';
-  if (mode === 'chat') {
+  if (calculation !== null) {
+    append(active, 'assistant', calculation);
+    notice(storageOK ? 'Calculated on this device.' : 'Calculated. Export to keep a copy.');
+  } else if (mode === 'chat') {
     request = { thread: active, text: '' };
     // Only replay complete exchanges. A cancelled answer can leave a user message behind.
     const messages = [];
