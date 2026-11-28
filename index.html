@@ -1,21 +1,81 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>Ask Me ???</title>
-    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f1">
+    <meta name="description" content="Amaan Iqbal’s conversation workspace for local AI chat, summaries, and checklists.">
+    <title>Enquire · Amaan Iqbal</title>
+    <link rel="stylesheet" href="./index.css">
+    <script type="module" src="./index.js"></script>
   </head>
   <body>
-    <h1>Enquire</h1>
-    <div id="chat-container">
-      <div id="chat-history">
-        <p class="user-message">Hi, how can I help you today?</p>
+    <a class="skip" href="#prompt">Skip to message</a>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="wordmark" aria-label="Enquire">
+          <span class="brand-mark" aria-hidden="true"></span>Enquire
+        </div>
+        <a class="portfolio-link" href="https://miramaan.vercel.app/#projects">
+          Amaan’s portfolio <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <div id="chat-input">
-        <input type="text" id="message-input">
-        <button id="send-button">Send</button>
-      </div>
-    </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="archive" aria-labelledby="history-title">
+        <div class="archive-head">
+          <h2 id="history-title">Conversations</h2>
+          <button type="button" id="new-chat" class="new-button"><span aria-hidden="true">+</span> New chat</button>
+        </div>
+        <div id="threads" role="group" aria-labelledby="history-title"></div>
+      </aside>
+
+      <section class="conversation" aria-labelledby="thread-title">
+        <header class="thread-head">
+          <h1 id="thread-title">New conversation</h1>
+          <div class="conversation-actions"><button type="button" id="delete-chat" class="quiet-button">Delete</button>
+          <button type="button" id="export" class="quiet-button">Export <span aria-hidden="true">↓</span></button></div>
+        </header>
+
+        <div class="transcript">
+          <div id="welcome" class="welcome">
+            <span class="opening-mark" aria-hidden="true">“</span>
+            <h2>What’s on <em>your mind?</em></h2>
+            <p>Ask a question, or choose Summary or Checklist to work with your own text.</p>
+          </div>
+          <div id="messages" role="log" aria-label="Conversation messages" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+
+        <div class="writing-desk">
+          <div id="model-info" class="model-info">
+            <div>
+              <strong>On-device chat</strong>
+              <p>Download a model <span id="model-size"></span> to chat in this browser.</p>
+            </div>
+            <button type="button" id="enable-ai" class="model-button">Enable local AI</button>
+          </div>
+          <form id="composer" class="composer">
+            <label class="sr-only" for="prompt">Your message or source text</label>
+            <textarea id="prompt" name="prompt" rows="3" placeholder="Write a message or paste your text…" required></textarea>
+            <div class="composer-tools">
+              <div class="mode-control">
+                <label for="mode">Mode</label>
+                <select id="mode" name="mode">
+                  <option value="chat">Chat</option>
+                  <option value="summary">Summary</option>
+                  <option value="checklist">Checklist</option>
+                </select>
+              </div>
+              <div class="send-tools">
+                <button type="button" id="stop" class="quiet-button" hidden>Stop</button>
+                <button type="submit" id="send" class="send-button">Send <span aria-hidden="true">↑</span></button>
+              </div>
+            </div>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
   </body>
-  <script src="index.js"></script>
 </html>
